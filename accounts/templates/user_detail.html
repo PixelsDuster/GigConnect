@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+    <h2>Hello {{ myuser.username }} !</h2>
+
+    <table>
+        <tbody>
+            <tr>
+                {% if myuser.profile_picture %} <!-- need this for MySql to work -->
+                    <img src="{{ myuser.profile_picture.url }}" alt="User profile picture" height="150" width="150"><br>
+                {% endif %}
+            </tr>
+            <tr>
+                <td><b>Display Name:</b></td>
+                <td>{{ myuser.username }}<br></td>
+            </tr>
+            <tr>
+                <td><b>First Name:</b></td>
+                <td>{{ myuser.first_name }}<br></td>
+            </tr>
+            <tr>
+                <td><b>Last Name:</b></td>
+                <td>{{ myuser.last_name }}<br></td>
+            </tr>
+            <tr>
+                <td><b>Date of Birth:</b></td>
+                <td>{{ myuser.date_of_birth }}<br></td>
+            </tr>
+            <tr>
+                <td><b>E-Mail:</b></td>
+                <td>{{ myuser.email }}<br></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>
+                    <a href="{% url 'profile_update' %}" class="btn btn-primary">
+                        Edit Profile
+                    </a>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+{% endblock %}

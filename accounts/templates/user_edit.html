@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+    {% if request.user.profile_picture %}
+        <p>Current profile picture:</p>
+        <img
+            src="{{ request.user.profile_picture.url }}"
+            alt="Current profile picture"
+            height="150"
+            width="150"
+        >
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+    <button type="submit">Save changes</button>
+</form>
+{% endblock %}

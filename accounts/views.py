@@ -1,10 +1,12 @@
 from django.contrib.auth import (login as auth_login,)
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.http import HttpResponseRedirect
+from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView
-from django.contrib.auth.mixins import UserPassesTestMixin
-from .forms import MySignUpForm
+from django.views.generic import CreateView, ListView, UpdateView
+from django.contrib.auth.mixins import UserPassesTestMixin, LoginRequiredMixin
+from .forms import MySignUpForm, UpdateUserForm
 from .models import MyUser
 
 class SignUpView(CreateView):
@@ -30,3 +32,18 @@ class MyUserListView(UserPassesTestMixin, ListView):
 
     def test_func(self):
         return self.request.user.is_superuser or self.request.user.is_cs
+
+
+@login_required
+def profile_view(request):
+    return render(request, 'user_detail.html', { 'myuser': request.user })
+
+
+class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    model = MyUser
+    form_class = UpdateUserForm
+    template_name = 'user_edit.html'
+    success_url = reverse_lazy('profile')
+
+    def get_object(self):
+        return self.request.user
