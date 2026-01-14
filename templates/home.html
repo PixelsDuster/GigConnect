@@ -29,7 +29,7 @@
 
             <p>Hi {{ user.username }}!</p>
 
-            <p><a {# href="{% url 'products_list' %}" #}>Products</a></p>
+            <p><a href="{% url 'product_list' %}">Products</a></p>
             <p><a {# href="{% url 'services_list' %}" #}>Services</a></p>
 
             <form method="post" action="{% url 'logout' %}" >
