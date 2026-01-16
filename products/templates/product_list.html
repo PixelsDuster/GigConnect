@@ -18,8 +18,7 @@
                 {% if img %}
                     <img src="{{ img.image.url }}" alt="Product thumbnail" width="150">
                 {% else %}
-{#                    <img src="{{ MEDIA_URL }}product_images/default_image.jpeg">#}
-                    <img src="/media/product_images/default_image.jpeg" alt="Default thumbnail" width="150">
+                    <img src="{{ fallback_image }} " alt="Product thumbnail" width="150">
                 {% endif %}
             {% endwith %}
             <a href="{% url 'product_detail' product.id %}"><b>{{ product.name }}</b> {{ product.price }} €</a><br>

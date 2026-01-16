@@ -8,11 +8,15 @@ from reportlab.lib.utils import ImageReader
 
 from products.forms import ProductForm, ProductUpdateForm
 from products.models import Product, ProductImage
+from settings import settings
 
 
 # Create your views here.
 def product_list(request):
-    context = {'all_the_products': Product.objects.all()}
+    context = {
+        'all_the_products': Product.objects.all(),
+        'fallback_image': settings.MEDIA_URL + 'product_images/default_image.jpeg',
+    }
     return render(request, 'product_list.html', context)
 
 def product_detail(request, **kwargs):
@@ -78,6 +82,22 @@ def product_update(request, **kwargs):
         'product': product,
     }
     return render(request, 'product_edit.html', context)
+
+@login_required
+def product_delete(request, product_id):
+    product = Product.objects.get(id=product_id)
+    if not (
+            request.user == product.seller
+            or request.user.is_staff
+            or getattr(request.user, "is_cs", False)
+    ):
+        return HttpResponseForbidden("You are not allowed to delete this product.")
+
+    if request.method == "POST":
+        product.delete()
+        return redirect('product_list')
+
+    return HttpResponseForbidden("Invalid request.")
 
 @login_required
 def product_image_delete(request, image_id):
