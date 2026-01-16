@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block content %}
+    {% if product.product_images.exists %}
+        {% for image in product.product_images.all %}
+            <img src="{{ image.image.url }}"
+                 alt="Product image"
+                 width="150"
+                 height="150">
+            <form method="post" action="{% url 'product_image_delete' image.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+        {% endfor %}
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Product images:</label>
+        <input type="file" name="images" multiple>
+        {{ form.as_p }}
+
+        <br><br>
+        <button type="submit">Save changes</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Create Product{% endblock %}
+
+{% block content %}
+    <h2>Create Product</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <label>Product images:</label>
+        <input type="file" name="images" multiple>
+
+        <br><br>
+        <button type="submit" class="btn btn-primary">
+            Create product
+        </button>
+    </form>
+{% endblock %}

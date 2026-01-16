@@ -26,6 +26,7 @@ urlpatterns = [
     path('', TemplateView.as_view(template_name='home.html'), name='home'),
     path('user/', include('accounts.urls')),
     path('user/', include('django.contrib.auth.urls')),
+    path('products/', include('products.urls')),
 ]
 
 # Only for the development environment, used mainly for debugging
