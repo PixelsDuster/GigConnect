@@ -2,6 +2,9 @@ from datetime import date, datetime
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
+from shoppingcart.models import ShoppingCart
+
+
 def get_date_20_years_ago():
     now = datetime.now()
     year = now.year
@@ -13,6 +16,16 @@ class MyUser(AbstractUser):
     date_of_birth = models.DateField(default=get_date_20_years_ago())
     profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True)
     is_cs = models.BooleanField(default=False) # Is normal user or Customer_Service
+
+    def count_shopping_cart_items(self):
+        count = 0
+        if self.is_authenticated:
+            shopping_carts = ShoppingCart.objects.filter(myuser=self)
+            if shopping_carts:
+                shopping_cart = shopping_carts.first()
+                count = shopping_cart.get_number_of_items()
+
+        return count
 
     def execute_after_login(self):
 

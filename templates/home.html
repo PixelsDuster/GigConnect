@@ -7,18 +7,6 @@
 
 {% block title %}Homepage Titel{% endblock %}
 
-{% block header %}
-    <a style="float: right;" {# href="{% url 'shopping_cart_show' %}" #}>
-        Shopping Cart (
-{#        {% if user.is_authenticated %}#}
-{#            {{ request.user.count_shopping_cart_items }}#}
-{#        {% else %}#}
-            0
-{#        {% endif %}#}
-        )
-    </a>
-{% endblock %}
-
 {% block content %}
     {% if user.is_authenticated %}
         {% block logged_in_content %}
