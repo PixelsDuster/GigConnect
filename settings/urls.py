@@ -27,6 +27,7 @@ urlpatterns = [
     path('user/', include('accounts.urls')),
     path('user/', include('django.contrib.auth.urls')),
     path('products/', include('products.urls')),
+    path('shoppingcart/', include('shoppingcart.urls')),
 ]
 
 # Only for the development environment, used mainly for debugging

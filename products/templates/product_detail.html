@@ -27,11 +27,7 @@
                                  height="150">
                         {% endfor %}
                     {% else %}
-{#                        <img src="{{ MEDIA_URL }}product_images/default_image.jpeg">#}
-                        <img src="/media/product_images/default_image.jpeg"
-                                 alt="Product image"
-                                 width="150"
-                                 height="150">
+                        <img src="{{ fallback_image }} " alt="Product picture" width="150">
                     {% endif %}
                 </td>
             </tr>
@@ -52,23 +48,30 @@
                 <td>{{ product.seller.username }}<br></td>
             </tr>
 
-            <tr>
-                <td><button type="submit">Buy</button></td>
-            </tr>
-
         </tbody>
     </table>
 
     {% if user.is_authenticated %}
-        {% if user == product.seller or user.is_cs %}
 
+        <br>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Add to shopping cart</button>
+        </form>
+
+        {% if user == product.seller or user.is_cs %}
+            <br>
             <form method="post" action="{% url 'product_delete' product.id %}">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-danger">Delete Product</button>
             </form>
-
+            <br>
             <a href="{% url 'product_update' product.id %}">Edit Product</a>
         {% endif %}
+        <br>
         <p><a href="{% url 'product_pdf' product.id %}">Download Product detail (PDF)</a></p>
+    {% else %}
+        <br><a href="{% url 'login' %}">Login</a> to add to shopping cart
+        <br>
     {% endif %}
 {% endblock %}

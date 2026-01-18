@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'crispy_bootstrap5',
     'accounts.apps.AccountsConfig',
     'products.apps.ProductsConfig',
+    'shoppingcart.apps.ShoppingCartConfig',
 ]
 
 MIDDLEWARE = [

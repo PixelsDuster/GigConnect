@@ -9,6 +9,7 @@ from reportlab.lib.utils import ImageReader
 from products.forms import ProductForm, ProductUpdateForm
 from products.models import Product, ProductImage
 from settings import settings
+from shoppingcart.models import ShoppingCart
 
 
 # Create your views here.
@@ -22,7 +23,15 @@ def product_list(request):
 def product_detail(request, **kwargs):
     product_id = kwargs['id']
     product = Product.objects.get(id=product_id)
-    context = {'product': product}
+    myuser = request.user
+    if request.method == 'POST':
+        print('Add to cart')
+        ShoppingCart.add_product(myuser, product)
+
+    context = {
+        'product': product,
+        'fallback_image': settings.MEDIA_URL + 'product_images/default_image.jpeg',
+    }
     return render(request, 'product_detail.html', context)
 
 @login_required
