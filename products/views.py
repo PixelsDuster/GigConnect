@@ -5,6 +5,7 @@ import io
 from django.http import FileResponse
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
+from django.db.models import Q
 
 from products.forms import ProductForm, ProductUpdateForm
 from products.models import Product, ProductImage
@@ -14,9 +15,18 @@ from shoppingcart.models import ShoppingCart
 
 # Create your views here.
 def product_list(request):
+    query = request.GET.get('q')
+    products = Product.objects.all()
+    if query:
+        products = products.filter(
+            Q(name__icontains=query) |
+            Q(description__icontains=query)
+        )
+
     context = {
-        'all_the_products': Product.objects.all(),
+        'all_the_products': products,
         'fallback_image': settings.MEDIA_URL + 'product_images/default_image.jpeg',
+        'query': query,
     }
     return render(request, 'product_list.html', context)
 
