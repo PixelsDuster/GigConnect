@@ -47,6 +47,16 @@
                 aria-label="Search"
                 value="{{ request.GET.q }}"
         />
+
+        <select name="rating" class="form-select me-2" aria-label="Minimum product rating">
+            <option value="">Any rating</option>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★☆ & up</option>
+            <option value="3">★★★☆☆ & up</option>
+            <option value="2">★★☆☆☆ & up</option>
+            <option value="1">★☆☆☆☆ & up</option>
+        </select>
+
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>
     </div>
