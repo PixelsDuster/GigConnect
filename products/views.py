@@ -5,7 +5,7 @@ import io
 from django.http import FileResponse
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
-from django.db.models import Q
+from django.db.models import Q, Avg
 
 from products.forms import ProductForm, ProductUpdateForm
 from products.models import Product, ProductImage
@@ -16,17 +16,27 @@ from shoppingcart.models import ShoppingCart
 # Create your views here.
 def product_list(request):
     query = request.GET.get('q')
-    products = Product.objects.all()
+    rating = request.GET.get('rating')
+
+    products = Product.objects.annotate(
+        avg_rating=Avg('reviews__rating'),
+    )
     if query:
         products = products.filter(
             Q(name__icontains=query) |
             Q(description__icontains=query)
         )
 
+    if rating:
+        products = products.filter(
+            avg_rating__gte=float(rating)
+        )
+
     context = {
         'all_the_products': products,
         'fallback_image': settings.MEDIA_URL + 'product_images/default_image.jpeg',
         'query': query,
+        'rating': rating,
     }
     return render(request, 'product_list.html', context)
 
