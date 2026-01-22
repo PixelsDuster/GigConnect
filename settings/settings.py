@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'products.apps.ProductsConfig',
     'shoppingcart.apps.ShoppingCartConfig',
     'reviews.apps.ReviewsConfig',
+    'customerservice.apps.CustomerserviceConfig',
 ]
 
 MIDDLEWARE = [
@@ -62,8 +63,7 @@ ROOT_URLCONF = 'settings.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates']
-        ,
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -133,7 +133,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
-MEDIA_ROOT = BASE_DIR / 'media' # Ordner zum Speichern
+MEDIA_ROOT = BASE_DIR / 'media'  # Ordner zum Speichern
 MEDIA_URL = '/media/'   # Adresse
 
 LOGIN_REDIRECT_URL = 'home'

@@ -28,8 +28,11 @@ urlpatterns = [
     path('user/', include('django.contrib.auth.urls')),
     path('products/', include('products.urls')),
     path('shoppingcart/', include('shoppingcart.urls')),
+    path("cs/", include("customerservice.urls")),
+
 ]
 
 # Only for the development environment, used mainly for debugging
 if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.MEDIA_URL,
+                          document_root=settings.MEDIA_ROOT)
