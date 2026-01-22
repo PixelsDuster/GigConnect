@@ -1,146 +1,196 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends "base.html" %}
 
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block content %}
-    <h2>{{ product.name }}</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>
-                    <a href="{% url 'product_list' %}" class="btn btn-secondary">
-                        <i class="bi bi-arrow-left-circle-fill"></i>Back to products
-                    </a>
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>
-                    {% if product.product_images.exists %}
-                        {% for image in product.product_images.all %}
-                            <img src="{{ image.image.url }}"
-                                 alt="Product image"
-                                 width="150"
-                                 height="150">
-                        {% endfor %}
-                    {% else %}
-                        <img src="{{ fallback_image }} " alt="Product picture" width="150">
-                    {% endif %}
-                </td>
-            </tr>
-            <tr>
-                <td><b>Name:</b></td>
-                <td>{{ product.name }}<br></td>
-            </tr>
-            <tr>
-                <td><b>Description:</b></td>
-                <td>{{ product.description }}<br></td>
-            </tr>
-            <tr>
-                <td><b>Price:</b></td>
-                <td>{{ product.price }} €<br></td>
-            </tr>
-            <tr>
-                <td><b>Sold By:</b></td>
-                <td>{{ product.seller.username }}<br></td>
-            </tr>
-
-            <tr>
-                <td><b>Average rating:</b></td>
-                <td>
-                    {% if product.average_rating %}
-                        <strong>{{ product.average_rating|floatformat:1 }}/5</strong>
-                        <span class="text-warning">
-                            {{ product.stars }}
-                        </span>
-                    {% else %}
-                        No Ratings yet
-                    {% endif %}
-                    <br>
-                </td>
-            </tr>
-
-        </tbody>
-    </table>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <a href="{% url 'product_list' %}" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left"></i>
+      Back to products
+    </a>
 
     {% if user.is_authenticated %}
-        <br>
-        <form method="POST">
-            {% csrf_token %}
-            <button type="submit">Add to shopping cart</button>
-        </form>
-
-        {% if user == product.seller or user.is_cs %}
-            <br>
-            <form method="post" action="{% url 'product_delete' product.id %}">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger">Delete Product</button>
-            </form>
-            <br>
-            <a href="{% url 'product_update' product.id %}">Edit Product</a>
-        {% endif %}
-        <br>
-        <p><a href="{% url 'product_pdf' product.id %}">Download Product detail (PDF)</a></p>
-    {% else %}
-        <br><a href="{% url 'login' %}">Login</a> to add to shopping cart
-        <br>
+      <a href="{% url 'product_pdf' product.id %}" class="btn btn-outline-primary">
+        <i class="bi bi-file-earmark-pdf"></i>
+        Download PDF
+      </a>
     {% endif %}
+  </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>
-                    <h3>Reviews</h3>
-                </th>
-            </tr>
-        </thead>
-        <tbody>
+  <div class="row g-4">
+    <!-- Images -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-3">{{ product.name }}</h1>
 
-            {% if product.reviews.exists %}
-                {% for review in product.reviews.all %}
-                    <tr>
-                        <td>
-                            <b>{{ review.user.username }}</b>
-                            rated <b>{{ review.rating }}/5</b>
-                            on {{ review.created_at | date:"d M Y:i" }}<br>
-                            "{{ review.text }}"<br>
+          {% if product.product_images.exists %}
+            <div class="d-flex flex-wrap gap-2">
+              {% for image in product.product_images.all %}
+                <img
+                  src="{{ image.image.url }}"
+                  alt="Product image"
+                  class="img-thumbnail"
+                  style="width: 150px; height: 150px; object-fit: cover;"
+                >
+              {% endfor %}
+            </div>
+          {% else %}
+            <img
+              src="{{ fallback_image }}"
+              alt="Product picture"
+              class="img-fluid rounded"
+            >
+          {% endif %}
+        </div>
+      </div>
+    </div>
 
-                            {% if user.is_authenticated %}
-                                {% if user == review.user or user.is_cs %}
-                                    <a href="{% url 'review_edit' product.id review.id %}">Edit</a>
-                                    <form method="post" action="{% url 'review_delete' product.id review.id %}">
-                                        {% csrf_token %}
-                                        <button type="submit">Delete</button>
-                                    </form>
-                                {% endif %}
+    <!-- Details + actions -->
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Details</h2>
 
-                                {#  The count should be visible to all, but only users can vote !!!!!!!!!  #}
-                                <a href="{% url 'review_vote' product.id review.id 'up' %}"><i class="bi bi-hand-thumbs-up"></i></a>
-                                <span>{{ review.upvotes }}</span>
-                                <a href="{% url 'review_vote' product.id review.id 'down' %}"><i class="bi bi-hand-thumbs-down"></i></a>
-                                <span>{{ review.downvotes }}</span>
-                                <a href="{% url 'review_report' product.id review.id %}"><i class="bi bi-flag"></i>Report</a>
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% endfor %}
+          <div class="mb-2">
+            <span class="text-muted">Description:</span><br>
+            <span>{{ product.description }}</span>
+          </div>
+
+          <div class="mb-2">
+            <span class="text-muted">Sold by:</span>
+            <strong>{{ product.seller.username }}</strong>
+          </div>
+
+          <div class="mb-3">
+            <span class="text-muted">Price:</span>
+            <span class="fw-bold fs-4">{{ product.price }} €</span>
+          </div>
+
+          <div class="mb-3">
+            <span class="text-muted">Average rating:</span>
+            {% if product.average_rating %}
+              <span class="fw-bold">{{ product.average_rating|floatformat:1 }}/5</span>
+              <span class="text-warning ms-2">{{ product.stars }}</span>
             {% else %}
-                <tr>
-                    <td>No reviews yet. Be the first to review this product!</td>
-                </tr>
+              <span class="text-muted">No ratings yet</span>
             {% endif %}
+          </div>
 
-        </tbody>
-    </table>
+          {% if user.is_authenticated %}
+            <form method="post" class="mb-3">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-success w-100">
+                <i class="bi bi-cart-plus"></i>
+                Add to shopping cart
+              </button>
+            </form>
 
-    <br>
-    {% if user.is_authenticated %}
-        <a href="{% url 'review_create' product.id %}">Write a Review</a>
-    {% else %}
-        <a href="{% url 'login' %}">Login</a> to write a Review
-    {% endif %}
+            {% if user == product.seller or user.is_cs %}
+              <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'product_update' product.id %}" class="btn btn-outline-primary">
+                  <i class="bi bi-pencil"></i>
+                  Edit Product
+                </a>
 
+                <form method="post" action="{% url 'product_delete' product.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                    Delete Product
+                  </button>
+                </form>
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="alert alert-info mb-0">
+              <a href="{% url 'login' %}">Login</a> to add this product to your shopping cart.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h5 mb-0">Reviews</h3>
+
+            {% if user.is_authenticated %}
+              <a href="{% url 'review_create' product.id %}" class="btn btn-sm btn-primary">
+                <i class="bi bi-pencil-square"></i>
+                Write a Review
+              </a>
+            {% else %}
+              <a href="{% url 'login' %}" class="btn btn-sm btn-outline-primary">
+                Login to review
+              </a>
+            {% endif %}
+          </div>
+
+          {% if product.reviews.exists %}
+            <div class="list-group">
+              {% for review in product.reviews.all %}
+                <div class="list-group-item">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <div class="mb-1">
+                        <strong>{{ review.user.username }}</strong>
+                        <span class="text-muted">rated</span>
+                        <strong>{{ review.rating }}/5</strong>
+                      </div>
+                      <div class="text-muted small mb-2">
+                        {{ review.created_at|date:"d M Y:i" }}
+                      </div>
+                      <div>
+                        “{{ review.text }}”
+                      </div>
+                    </div>
+                  </div>
+
+                  {% if user.is_authenticated %}
+                    <div class="d-flex flex-wrap gap-3 align-items-center mt-3">
+                      {% if user == review.user or user.is_cs %}
+                        <a href="{% url 'review_edit' product.id review.id %}" class="btn btn-sm btn-outline-secondary">
+                          Edit
+                        </a>
+
+                        <form method="post" action="{% url 'review_delete' product.id review.id %}">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-sm btn-outline-danger">
+                            Delete
+                          </button>
+                        </form>
+                      {% endif %}
+
+                      <div class="d-flex align-items-center gap-2">
+                        <a class="text-decoration-none" href="{% url 'review_vote' product.id review.id 'up' %}">
+                          <i class="bi bi-hand-thumbs-up"></i>
+                        </a>
+                        <span>{{ review.upvotes }}</span>
+
+                        <a class="text-decoration-none" href="{% url 'review_vote' product.id review.id 'down' %}">
+                          <i class="bi bi-hand-thumbs-down"></i>
+                        </a>
+                        <span>{{ review.downvotes }}</span>
+                      </div>
+
+                      <a href="{% url 'review_report' product.id review.id %}" class="btn btn-sm btn-outline-warning">
+                        <i class="bi bi-flag"></i>
+                        Report
+                      </a>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="alert alert-secondary mb-0">
+              No reviews yet. Be the first to review this product!
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
 {% endblock %}

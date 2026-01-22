@@ -1,12 +1,34 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block title %}Report Review{% endblock %}
 
 {% block content %}
-    <h2>Review Report</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_table }}
-        <button type="submit">Report Review</button>
-    </form>
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-warning">
+        <div class="card-body">
+
+          <h2 class="h4 mb-3 text-center text-warning">
+            Report Review
+          </h2>
+
+          <p class="text-muted mb-4 text-center">
+            Please explain why you are reporting this review.
+          </p>
+
+          <form method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+
+            <button type="submit" class="btn btn-warning w-100">
+              <i class="bi bi-flag"></i>
+              Report Review
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
 {% endblock %}
