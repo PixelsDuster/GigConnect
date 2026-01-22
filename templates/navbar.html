@@ -32,6 +32,13 @@
           </li>
         {% endif %}
 
+        {% if user.is_authenticated and user.is_cs %}
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'cs_dashboard' %}">Customer Service</a>
+          </li>
+        {% endif %}
+
+
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="#">About us</a>
         </li>
