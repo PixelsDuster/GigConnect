@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
+from django.contrib.auth import views as auth_views
+
 
 from settings import settings
 from django.conf.urls.static import static
@@ -29,6 +31,7 @@ urlpatterns = [
     path('products/', include('products.urls')),
     path('shoppingcart/', include('shoppingcart.urls')),
     path("cs/", include("customerservice.urls")),
+    path("user/logout/", auth_views.LogoutView.as_view(next_page="home"), name="logout"),
 
 ]
 
