@@ -28,7 +28,7 @@ class MyLoginView(LoginView):
 class MyUserListView(UserPassesTestMixin, ListView):
     model = MyUser
     context_object_name = 'all_myusers'
-    template_name = 'myuser_list.html'
+    template_name = 'user_list.html'
 
     def test_func(self):
         return self.request.user.is_superuser or self.request.user.is_cs
